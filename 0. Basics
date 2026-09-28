@@ -1,0 +1,138 @@
+- CPU :
+
+CPU > Executes instructions
+vCPU / cores > Available processing capacity
+CPU utilization > How much of that capacity is currently being used
+---------------
+<top n htop>
+---------------
+
+Storage = where data/programs persist.
+RAM = working area for currently running programs.
+CPU = executes the instructions.
+------------------
+CPU performs the computation, while RAM provides the temporary working space needed by running programs.
+
+------------------
+
+node app.js
+     ↓
+OS starts Node
+     ↓
+OS creates a PROCESS
+     ↓
+Process uses RAM <Process is the running instance managed by the OS.>
+(for required code + data)
+     ↓
+CPU executes instructions
+     ↓
+Application runs
+
+--------------------
+
+HDD vs SSD 
+
+HDD = Hard Disk Drive
+
+It uses physical/moving parts.
+
+Think of it like:
+
+HDD
+┌─────────────────┐
+│ spinning disk   │ ↻
+│        ↑        │
+│   read/write    │
+│      head       │
+└─────────────────┘
+Because it has moving mechanical parts, accessing data is generally slower.
+
+--
+SSD
+┌─────────────────┐
+│ Flash memory    │
+│ █ █ █ █ █ █ █   │
+└─────────────────┘ It uses flash memory and has no moving mechanical parts.
+So accessing data is generally much faster than HDD.
+
+--------------
+A thread is a unit of execution inside a process. The process is the container, 
+while threads are the workers doing the execution.
+
+Process
+   │
+   ├── Thread 1
+   ├── Thread 2
+   └── Thread 3
+
+All three:
+belong to the same process
+share the process's memory/resources
+can execute different pieces of work
+
+------
+Program
+  ↓
+Process
+  ↓
+Threads
+  ↓
+CPU executes instructions
+
+-----
+what actually happens when you run an application.
+
+                 STORAGE
+                    │
+                 app.js
+                    │
+                    ↓
+              ┌───────────┐
+              │    OS     │
+              └─────┬─────┘
+                    │
+             creates process
+                    ↓
+              ┌───────────┐
+              │  PROCESS  │
+              │ PID 12345 │
+              └─────┬─────┘
+                    │
+                 uses RAM
+                    ↓
+              ┌───────────┐
+              │    RAM    │
+              └─────┬─────┘
+                    │
+                 threads
+                    ↓
+              ┌───────────┐
+              │    CPU    │
+              │ executes  │
+              │instructions│
+              └───────────┘
+
+--------------
+Terminal = interface
+Shell = command interpreter
+OS = resource manager
+
+<Terminal ≠ Shell>
+
+
+------------
+A program is basically a set of instructions/code designed to perform some task.
+An executable is something the OS can launch/execute as a program.
+
+------------
+IP address → Which machine?
+Port       → Which network service/application on that machine? It's a logical number used by networking. [0 → 65535]
+< ss -tulnp >
+Socket     → Communication connection/endpoint used to exchange data. >> <TCP n UDP>
+
+-------------
+file descriptor (FD) as a small number that the OS gives to a process to refer to an opened resource.
+eg : FD 3 → data.txt <FD 3 does not always mean a file. It simply means "the resource currently represented by FD number 3 for this process.">
+
+--------------
+PATH = places where shell looks for executables
